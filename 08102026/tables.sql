@@ -1,0 +1,2 @@
+create table project (projno int primary key, projname varchar(50),location varchar(50));
+create table assignment(empno int ,projno int ,jobrole varchar(50),primary key(empno,projno),foreign key (empno) references employee(empno),foreign key (projno) references project(projno)); 
