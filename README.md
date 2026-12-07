@@ -12,7 +12,6 @@
 | `bank_database/` | Weeks 3-4 Banking enterprise database SQL scripts and execution screenshots |
 | `employee_database/` | Weeks 5-6 Employee database SQL scripts and execution screenshots |
 | `supplier_database/` | Weeks 7-8 Supplier database SQL scripts (including views and triggers) and execution screenshots |
-| `record/` | The complete lab record as `.docx` and `.pdf` |
 
 ## Weeks and files
 
