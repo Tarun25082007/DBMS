@@ -1,7 +1,7 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Supplier Database
 -- Weeks 7-8   Database: stu
--- Student : Tarun (1WN25CS079)
+-- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week07-08_supplier.sql
 -- Re-runnable: the database is dropped and recreated at the top.
 -- =====================================================================

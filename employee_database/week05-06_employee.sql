@@ -1,7 +1,7 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Employee Database
 -- Weeks 5-6   Database: emp2
--- Student : Tarun (1WN25CS079)
+-- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week05-06_employee.sql
 -- Re-runnable: the database is dropped and recreated at the top.
 -- =====================================================================
