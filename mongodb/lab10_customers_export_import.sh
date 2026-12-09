@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DBMS Lab 10: export to CSV, drop, import back.  Run AFTER lab10_customers.js:  bash lab10_customers_export_import.sh
+# DBMS MongoDB (03/12/2026): export to CSV, drop, import back.  Run AFTER lab10_customers.js:  bash lab10_customers_export_import.sh
 # Needs mongosh and the MongoDB Database Tools (mongoexport, mongoimport) on the PATH.
 set -e
 cd "$(dirname "$0")/data"

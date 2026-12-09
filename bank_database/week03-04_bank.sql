@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Banking Enterprise Database
--- Weeks 3-4 (15/10/2026)   Database: banktg
+-- Date    : 15/10/2026   Database: banktg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week03-04_bank.sql
 -- Re-runnable: the database is dropped and recreated at the top.
@@ -9,7 +9,7 @@
 DROP DATABASE IF EXISTS banktg;
 
 -- ---------------------------------------------------------------
--- Week 3
+-- Schema & Data Insertion (15/10/2026)
 -- ---------------------------------------------------------------
 
 -- Create database
@@ -102,7 +102,7 @@ SELECT * FROM loan;
 SELECT * FROM depositor;
 
 -- ---------------------------------------------------------------
--- Week 4
+-- Queries (15/10/2026)
 -- ---------------------------------------------------------------
 
 -- Find all customers who have an account at all the branches located in Delhi.

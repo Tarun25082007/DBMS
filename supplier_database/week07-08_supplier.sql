@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Supplier Database
--- Weeks 7-8 (12/11/2026 & 26/11/2026)   Database: suppliertg
+-- Date    : 12/11/2026 & 26/11/2026   Database: suppliertg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week07-08_supplier.sql
 -- Re-runnable: the database is dropped and recreated at the top.
@@ -9,7 +9,7 @@
 DROP DATABASE IF EXISTS suppliertg;
 
 -- ---------------------------------------------------------------
--- Week 7
+-- Schema & Data Insertion (12/11/2026)
 -- ---------------------------------------------------------------
 
 -- Create database
@@ -79,7 +79,7 @@ SELECT * FROM SUPPLIER;
 SELECT * FROM PART;
 SELECT * FROM CATALOG;
 
--- Queries (Week 7)
+-- Queries (26/11/2026)
 
 -- Find the part names for which there is some supplier.
 SELECT P.part_name
@@ -158,7 +158,7 @@ WHERE C1.cost = (
 );
 
 -- ---------------------------------------------------------------
--- Week 8
+-- Additional Queries, View & Triggers
 -- ---------------------------------------------------------------
 
 -- Find the most expensive part(s) overall, with the supplier who supplies it.

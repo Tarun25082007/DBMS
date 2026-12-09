@@ -1,5 +1,5 @@
 // =====================================================================
-// DBMS Lab 10 (MongoDB) : NoSQL Customer Database
+// DBMS (MongoDB) : NoSQL Customer Database (03/12/2026)
 // Student : G Tarun (1WN25CS079)
 // Run     : mongosh < lab10_customers.js      (statements run exactly as typed in the shell)
 // =====================================================================

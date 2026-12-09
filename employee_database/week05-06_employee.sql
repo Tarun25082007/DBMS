@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Employee Database
--- Weeks 5-6 (29/10/2026 & 05/11/2026)   Database: employeetg
+-- Date    : 29/10/2026 & 05/11/2026   Database: employeetg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week05-06_employee.sql
 -- Re-runnable: the database is dropped and recreated at the top.
@@ -9,7 +9,7 @@
 DROP DATABASE IF EXISTS employeetg;
 
 -- ---------------------------------------------------------------
--- Week 5
+-- Schema & Data Insertion (29/10/2026)
 -- ---------------------------------------------------------------
 
 -- Create database
@@ -115,7 +115,7 @@ SELECT * FROM project;
 SELECT * FROM assignment;
 SELECT * FROM incentive;
 
--- Queries (Week 5)
+-- Queries (29/10/2026)
 
 -- Retrieve employee numbers of all employees working on projects in Bengaluru, Hyderabad, or Mysuru.
 SELECT DISTINCT A.empno
@@ -146,7 +146,7 @@ WHERE E.deptno = D.deptno
   AND D.location = P.location;
 
 -- ---------------------------------------------------------------
--- Week 6
+-- Queries (05/11/2026)
 -- ---------------------------------------------------------------
 
 -- List the names of the managers with the maximum number of employees.

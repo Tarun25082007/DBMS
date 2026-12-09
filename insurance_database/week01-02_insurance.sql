@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Insurance Database
--- Weeks 1-2 (01/10/2026 & 08/10/2026)   Database: insurancetg
+-- Date    : 01/10/2026 & 08/10/2026   Database: insurancetg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week01-02_insurance.sql
 -- Re-runnable: the database is dropped and recreated at the top.
@@ -9,7 +9,7 @@
 DROP DATABASE IF EXISTS insurancetg;
 
 -- ---------------------------------------------------------------
--- Week 1
+-- Schema & Data Insertion (01/10/2026)
 -- ---------------------------------------------------------------
 
 -- Create database
@@ -60,7 +60,7 @@ DESC accident;
 DESC owns;
 DESC participated;
 
--- Inserting values (Week 1)
+-- Inserting values (01/10/2026)
 INSERT INTO person VALUES
 ('abc23', 'tarun', 'gopalnagar'),
 ('abc67', 'akash', 'prakashnager'),
@@ -104,13 +104,13 @@ SELECT * FROM accident;
 SELECT * FROM participated;
 
 -- ---------------------------------------------------------------
--- Week 2
+-- Queries (08/10/2026)
 -- ---------------------------------------------------------------
 
 -- Display accident date and location
 SELECT accident_data, location FROM accident;
 
--- Week 2 updates & additional entry reflected in Week 2 screenshots
+-- Updates & additional entry reflected in 08/10/2026 screenshots
 SET SQL_SAFE_UPDATES = 0;
 UPDATE car SET year = 2008 WHERE reg_num IN ('aug24', 'dod7');
 UPDATE participated SET damage_amount = 25000 WHERE driver_id = 'abc23' AND report_num = 1;

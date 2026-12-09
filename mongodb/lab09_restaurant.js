@@ -1,5 +1,5 @@
 // =====================================================================
-// DBMS Lab 9 (MongoDB) : NoSQL Restaurant Database
+// DBMS (MongoDB) : NoSQL Restaurant Database (03/12/2026)
 // Student : G Tarun (1WN25CS079)
 // Run     : mongosh < lab09_restaurant.js      (statements run exactly as typed in the shell)
 // =====================================================================

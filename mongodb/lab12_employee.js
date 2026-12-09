@@ -1,5 +1,5 @@
 // =====================================================================
-// DBMS Lab 12 (MongoDB) : NoSQL Employee Database
+// DBMS (MongoDB) : NoSQL Employee Database (03/12/2026)
 // Student : G Tarun (1WN25CS079)
 // Run     : mongosh < lab12_employee.js      (statements run exactly as typed in the shell)
 // =====================================================================
