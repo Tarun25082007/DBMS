@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Insurance Database
--- Weeks 1-2   Database: insurancetg
+-- Weeks 1-2 (01/10/2026 & 08/10/2026)   Database: insurancetg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week01-02_insurance.sql
 -- Re-runnable: the database is dropped and recreated at the top.
@@ -134,6 +134,9 @@ SELECT driver_id FROM participated WHERE damage_amount > 25000 OR damage_amount 
 
 -- Display car details ordered by year ascending
 SELECT * FROM car ORDER BY year ASC;
+
+-- List the entire participated relation in descending order of damage_amount
+SELECT * FROM participated ORDER BY damage_amount DESC;
 
 -- Display average damage amount
 SELECT AVG(damage_amount) FROM participated;

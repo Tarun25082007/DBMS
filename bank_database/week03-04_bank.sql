@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Banking Enterprise Database
--- Weeks 3-4   Database: banktg
+-- Weeks 3-4 (15/10/2026)   Database: banktg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week03-04_bank.sql
 -- Re-runnable: the database is dropped and recreated at the top.

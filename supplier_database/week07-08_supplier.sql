@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Supplier Database
--- Weeks 7-8   Database: suppliertg
+-- Weeks 7-8 (12/11/2026 & 26/11/2026)   Database: suppliertg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week07-08_supplier.sql
 -- Re-runnable: the database is dropped and recreated at the top.

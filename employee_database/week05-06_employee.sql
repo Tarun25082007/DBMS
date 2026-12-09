@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Employee Database
--- Weeks 5-6   Database: employeetg
+-- Weeks 5-6 (29/10/2026 & 05/11/2026)   Database: employeetg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week05-06_employee.sql
 -- Re-runnable: the database is dropped and recreated at the top.

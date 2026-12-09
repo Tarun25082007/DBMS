@@ -17,16 +17,16 @@
 
 ## Weeks and files
 
-| Week | Topic | File |
-|---|---|---|
-| 1-2 | Insurance database (design, queries) | `insurance_database/week01-02_insurance.sql` |
-| 3-4 | Banking enterprise database | `bank_database/week03-04_bank.sql` |
-| 5-6 | Employee database | `employee_database/week05-06_employee.sql` |
-| 7-8 | Supplier database (view, triggers) | `supplier_database/week07-08_supplier.sql` |
-| 9 | NoSQL Restaurant database | `mongodb/lab09_restaurant.js` |
-| 10 | NoSQL Customer database | `mongodb/lab10_customers.js`, `mongodb/lab10_customers_export_import.sh` |
-| 11 | NoSQL Student database | `mongodb/lab11_student.js`, `mongodb/lab11_student_export_import.sh` |
-| 12 | NoSQL Employee database | `mongodb/lab12_employee.js`, `mongodb/lab12_employee_export_import.sh` |
+| Week | Date | Topic | File |
+|---|---|---|---|
+| 1-2 | 01/10/2026 & 08/10/2026 | Insurance database (design, queries) | `insurance_database/week01-02_insurance.sql` |
+| 3-4 | 15/10/2026 | Banking enterprise database | `bank_database/week03-04_bank.sql` |
+| 5-6 | 29/10/2026 & 05/11/2026 | Employee database | `employee_database/week05-06_employee.sql` |
+| 7-8 | 12/11/2026 & 26/11/2026 | Supplier database (view, triggers) | `supplier_database/week07-08_supplier.sql` |
+| 9 | — | NoSQL Restaurant database | `mongodb/lab09_restaurant.js` |
+| 10 | — | NoSQL Customer database | `mongodb/lab10_customers.js`, `mongodb/lab10_customers_export_import.sh` |
+| 11 | — | NoSQL Student database | `mongodb/lab11_student.js`, `mongodb/lab11_student_export_import.sh` |
+| 12 | — | NoSQL Employee database | `mongodb/lab12_employee.js`, `mongodb/lab12_employee_export_import.sh` |
 
 ## How to run
 
