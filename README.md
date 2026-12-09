@@ -13,7 +13,6 @@
 | `employee_database/` | Weeks 5-6 Employee database SQL scripts and execution screenshots |
 | `supplier_database/` | Weeks 7-8 Supplier database SQL scripts (view, triggers) and execution screenshots |
 | `mongodb/` | MongoDB scripts for Labs 9-12 (Restaurant, Customers, Student, Employee) and the CSV files they export |
-| `diagrams/` | ER and schema diagrams for the four SQL databases |
 | `record/` | Lab screenshots and query outputs record (`DBMS_Lab_Record_1WN25CS079.pdf`) |
 
 ## Weeks and files
