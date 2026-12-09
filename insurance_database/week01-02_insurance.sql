@@ -1,126 +1,149 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Insurance Database
--- Weeks 1-2   Database: insurance_tarun
+-- Weeks 1-2   Database: insurancetg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week01-02_insurance.sql
 -- Re-runnable: the database is dropped and recreated at the top.
 -- =====================================================================
 
-DROP DATABASE IF EXISTS insurance_tarun;
+DROP DATABASE IF EXISTS insurancetg;
 
 -- ---------------------------------------------------------------
 -- Week 1
 -- ---------------------------------------------------------------
 
 -- Create database
-create database insurance_tarun;
-use insurance_tarun;
+CREATE DATABASE insurancetg;
+USE insurancetg;
 
--- Create table
-create table insurance_tarun.person(
-driver_id varchar(20),
-name varchar(30),
-address varchar(50),
-PRIMARY KEY(driver_id)
-);
-create table insurance_tarun.car(
-reg_num varchar(15),
-model varchar(20),
-year int,
-PRIMARY KEY(reg_num),
-CHECK (year BETWEEN 1900 AND 2100)
-);
-create table insurance_tarun.owns(
-driver_id varchar(20),
-reg_num varchar(15),
-PRIMARY KEY(driver_id, reg_num),
-FOREIGN KEY(driver_id) REFERENCES person(driver_id),
-FOREIGN KEY(reg_num) REFERENCES car(reg_num)
-);
-create table insurance_tarun.accident(
-report_num int,
-accident_date date,
-location varchar(50),
-PRIMARY KEY(report_num)
-);
-create table insurance_tarun.participated(
-driver_id varchar(20),
-reg_num varchar(15),
-report_num int,
-damage_amount int,
-PRIMARY KEY(driver_id,reg_num,report_num),
-FOREIGN KEY(driver_id) REFERENCES person(driver_id),
-FOREIGN KEY(reg_num) REFERENCES car(reg_num),
-FOREIGN KEY(report_num) REFERENCES accident(report_num),
-CHECK (damage_amount >= 0)
+-- Create tables
+CREATE TABLE person (
+    driver_id VARCHAR(10) PRIMARY KEY,
+    name VARCHAR(30) NOT NULL,
+    address VARCHAR(100) NOT NULL
 );
 
--- Structure of the table
-desc person;
-desc accident;
-desc participated;
-desc car;
-desc owns;
+CREATE TABLE car (
+    reg_num VARCHAR(10) PRIMARY KEY,
+    Model VARCHAR(30) NOT NULL,
+    year INT NOT NULL
+);
 
--- Inserting Values to the table
-insert into person values("D01","Arjun Rao","Jayanagar");
-insert into person values("D02","Meera Nair","Indiranagar");
-insert into person values("D03","Sanjay Kumar","Malleshwaram");
-insert into person values("D04","Kavya Shetty","Basavanagudi");
-insert into person values("D05","Rohit Verma","Whitefield");
-select * from person;
-insert into car values("KA01AB1234","Indica",2004);
-insert into car values("KA02CD5678","Lancer",2003);
-insert into car values("KA03EF9012","Honda",2005);
-insert into car values("KA04GH3456","Santro",2006);
-insert into car values("KA05JK7890","Esteem",2001);
-select * from car;
-insert into owns values("D01","KA01AB1234");
-insert into owns values("D02","KA02CD5678");
-insert into owns values("D03","KA03EF9012");
-insert into owns values("D04","KA04GH3456");
-insert into owns values("D05","KA05JK7890");
-select * from owns;
-insert into accident values(11,'2006-03-12',"Mysore Road");
-insert into accident values(12,'2008-02-02',"Silk Board Junction");
-insert into accident values(13,'2007-07-21',"Bull Temple Road");
-insert into accident values(14,'2008-09-17',"Hosur Road");
-insert into accident values(15,'2009-01-05',"Kanakapura Road");
-select * from accident;
-insert into participated values("D01","KA01AB1234",11,12000);
-insert into participated values("D02","KA02CD5678",12,50000);
-insert into participated values("D03","KA03EF9012",13,32000);
-insert into participated values("D04","KA04GH3456",14,4500);
-insert into participated values("D05","KA05JK7890",15,7500);
-select * from participated;
+CREATE TABLE accident (
+    report_num INT PRIMARY KEY,
+    accident_data DATE NOT NULL,
+    location VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE owns (
+    driver_id VARCHAR(10),
+    reg_num VARCHAR(10),
+    PRIMARY KEY (driver_id, reg_num),
+    FOREIGN KEY (driver_id) REFERENCES person(driver_id),
+    FOREIGN KEY (reg_num) REFERENCES car(reg_num)
+);
+
+CREATE TABLE participated (
+    driver_id VARCHAR(10),
+    reg_num VARCHAR(10),
+    report_num INT,
+    damage_amount INT NOT NULL,
+    FOREIGN KEY (driver_id) REFERENCES person(driver_id),
+    FOREIGN KEY (reg_num) REFERENCES car(reg_num),
+    FOREIGN KEY (report_num) REFERENCES accident(report_num)
+);
+
+-- Structure of the tables
+DESC person;
+DESC car;
+DESC accident;
+DESC owns;
+DESC participated;
+
+-- Inserting values (Week 1)
+INSERT INTO person VALUES
+('abc23', 'tarun', 'gopalnagar'),
+('abc67', 'akash', 'prakashnager'),
+('tfg5', 'varun', 'hubli'),
+('ffh23', 'arun', 'udupi'),
+('hd2', 'rolex', 'chennai');
+
+INSERT INTO car VALUES
+('dod7', 'lambo', 2016),
+('mad57', 'ferarri', 2014),
+('aug24', 'tata', 2003),
+('macd19', 'swift', 2017),
+('13s', 'rollsroyce', 2010);
+
+INSERT INTO owns VALUES
+('abc23', 'dod7'),
+('abc67', 'mad57'),
+('tfg5', 'aug24'),
+('ffh23', 'macd19'),
+('hd2', '13s');
+
+INSERT INTO accident VALUES
+(1, '2026-12-01', 'basavgudi'),
+(2, '2026-12-08', 'delhi'),
+(3, '2027-01-06', 'darwad'),
+(4, '2027-02-12', 'vishakapatnam'),
+(5, '2027-03-25', 'haryana');
+
+INSERT INTO participated VALUES
+('abc23', 'dod7', 1, 10000),
+('abc67', 'mad57', 2, 20000),
+('tfg5', 'aug24', 3, 12000),
+('ffh23', 'macd19', 4, 32000),
+('hd2', '13s', 5, 420000);
+
+SHOW TABLES;
+SELECT * FROM person;
+SELECT * FROM car;
+SELECT * FROM owns;
+SELECT * FROM accident;
+SELECT * FROM participated;
 
 -- ---------------------------------------------------------------
 -- Week 2
 -- ---------------------------------------------------------------
 
--- Queries
+-- Display accident date and location
+SELECT accident_data, location FROM accident;
 
--- Display Accident date and location.
-select accident_date, location
-from accident;
+-- Week 2 updates & additional entry reflected in Week 2 screenshots
+SET SQL_SAFE_UPDATES = 0;
+UPDATE car SET year = 2008 WHERE reg_num IN ('aug24', 'dod7');
+UPDATE participated SET damage_amount = 25000 WHERE driver_id = 'abc23' AND report_num = 1;
 
--- Update the damage amount to 25000 for the car with a specific reg_num (example 'KA02CD5678') for which the accident report number was 12.
-update participated
-set damage_amount=25000
-where reg_num='KA02CD5678' and report_num=12;
-select * from participated;
+INSERT INTO person VALUES ('gg123', 'gokul', 'bengaluru');
+INSERT INTO car VALUES ('KA02CD12', 'tesla', 2008);
+INSERT INTO owns VALUES ('gg123', 'KA02CD12');
+INSERT INTO accident VALUES (12, '2027-04-01', 'bengaluru');
+INSERT INTO participated VALUES ('gg123', 'KA02CD12', 12, 15000);
 
--- Display driver id who did accident with damage amount greater than or equal to Rs.25000.
-select driver_id
-from participated
-where damage_amount>=25000;
+-- Update damage amount to 25000 for report_num = 12
+UPDATE participated SET damage_amount = 25000 WHERE report_num = 12;
+SELECT * FROM participated;
 
--- Find the total number of people who owned cars that were involved in accidents in 2008.
-select count(distinct o.driver_id) CNT
-from owns o, participated p, accident a
-where o.reg_num=p.reg_num and p.report_num=a.report_num
-and a.accident_date like '2008%';
+-- Add a new accident to the database
+INSERT INTO accident VALUES (6, '2027-04-23', 'haldhi');
+SELECT * FROM accident;
 
--- Add a new accident to the database.
-insert into accident values(16,'2008-11-03',"Domlur");
-select * from accident;
+-- Display driver_id who participated in accidents with damage_amount >= 25000
+SELECT driver_id FROM participated WHERE damage_amount > 25000 OR damage_amount = 25000;
+
+-- Display car details ordered by year ascending
+SELECT * FROM car ORDER BY year ASC;
+
+-- Display average damage amount
+SELECT AVG(damage_amount) FROM participated;
+
+-- Display maximum damage amount
+SELECT MAX(damage_amount) FROM participated;
+
+-- Find total number of people who owned cars involved in accidents in 2027
+SELECT COUNT(DISTINCT o.driver_id) AS total_owners
+FROM owns o
+JOIN participated p ON o.reg_num = p.reg_num
+JOIN accident a ON p.report_num = a.report_num
+WHERE a.accident_data LIKE '2027%';

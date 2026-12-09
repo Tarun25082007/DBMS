@@ -1,154 +1,213 @@
 -- =====================================================================
 -- DBMS Lab (MySQL) : Supplier Database
--- Weeks 7-8   Database: stu
+-- Weeks 7-8   Database: suppliertg
 -- Student : G Tarun (1WN25CS079)
 -- Run     : mysql -u root -p < week07-08_supplier.sql
 -- Re-runnable: the database is dropped and recreated at the top.
 -- =====================================================================
 
-DROP DATABASE IF EXISTS stu;
+DROP DATABASE IF EXISTS suppliertg;
 
 -- ---------------------------------------------------------------
 -- Week 7
 -- ---------------------------------------------------------------
 
 -- Create database
-create database stu;
-use stu;
+CREATE DATABASE suppliertg;
+USE suppliertg;
 
--- Create table
-CREATE TABLE SUPPLIERS (
-SID INT PRIMARY KEY,
-SNAME VARCHAR(30),
-CITY VARCHAR(30)
+-- Create tables
+CREATE TABLE SUPPLIER (
+    supplier_id INT PRIMARY KEY,
+    supplier_name VARCHAR(100) NOT NULL,
+    city VARCHAR(50) NOT NULL
 );
-CREATE TABLE PARTS (
-PID INT PRIMARY KEY,
-PNAME VARCHAR(30),
-COLOR VARCHAR(20)
+
+CREATE TABLE PART (
+    part_id INT PRIMARY KEY,
+    part_name VARCHAR(100) NOT NULL,
+    color VARCHAR(30)
 );
+
 CREATE TABLE CATALOG (
-SID INT,
-PID INT,
-COST INT,
-PRIMARY KEY (SID, PID),
-FOREIGN KEY (SID) REFERENCES SUPPLIERS(SID),
-FOREIGN KEY (PID) REFERENCES PARTS(PID)
+    supplier_id INT,
+    part_id INT,
+    cost DECIMAL(10, 2) NOT NULL CHECK (cost >= 0),
+    PRIMARY KEY (supplier_id, part_id),
+    FOREIGN KEY (supplier_id) REFERENCES SUPPLIER(supplier_id) ON DELETE RESTRICT,
+    FOREIGN KEY (part_id) REFERENCES PART(part_id) ON DELETE RESTRICT
 );
 
--- Structure of the table
-desc SUPPLIERS;
-desc PARTS;
-desc CATALOG;
+-- Structure of the tables
+DESC SUPPLIER;
+DESC PART;
+DESC CATALOG;
 
--- Inserting Values to the table
-INSERT INTO SUPPLIERS VALUES (10001, 'Acme Widget', 'Bangalore');
-INSERT INTO SUPPLIERS VALUES (10002, 'Johns', 'Kolkata');
-INSERT INTO SUPPLIERS VALUES (10003, 'Vimal', 'Mumbai');
-INSERT INTO SUPPLIERS VALUES (10004, 'Reliance', 'Delhi');
-select * from SUPPLIERS;
-INSERT INTO PARTS VALUES (20001, 'Book', 'Red');
-INSERT INTO PARTS VALUES (20002, 'Pen', 'Red');
-INSERT INTO PARTS VALUES (20003, 'Pencil', 'Green');
-INSERT INTO PARTS VALUES (20004, 'Mobile', 'Green');
-INSERT INTO PARTS VALUES (20005, 'Charger', 'Black');
-select * from PARTS;
-INSERT INTO CATALOG VALUES (10001, 20001, 10);
-INSERT INTO CATALOG VALUES (10001, 20002, 10);
-INSERT INTO CATALOG VALUES (10001, 20003, 30);
-INSERT INTO CATALOG VALUES (10001, 20004, 10);
-INSERT INTO CATALOG VALUES (10001, 20005, 10);
-INSERT INTO CATALOG VALUES (10002, 20001, 10);
-INSERT INTO CATALOG VALUES (10002, 20002, 20);
-INSERT INTO CATALOG VALUES (10003, 20003, 30);
-INSERT INTO CATALOG VALUES (10004, 20003, 40);
-select * from CATALOG;
+-- Inserting values
+INSERT INTO SUPPLIER VALUES
+(1, 'ABC Suppliers', 'Bengaluru'),
+(2, 'XYZ Traders', 'Mysuru'),
+(3, 'Global Supplies', 'Hyderabad'),
+(4, 'Tech Components', 'Chennai'),
+(5, 'Prime Suppliers', 'Bengaluru');
 
--- Queries
+INSERT INTO PART VALUES
+(101, 'Screw', 'Silver'),
+(102, 'Bolt', 'Black'),
+(103, 'Nut', 'Silver'),
+(104, 'Washer', 'White'),
+(105, 'Bearing', 'Grey'),
+(106, 'Gear', 'Red');
 
--- Find the pnames of parts for which there is some supplier.
-SELECT DISTINCT P.PNAME
-FROM PARTS P JOIN CATALOG C ON P.PID = C.PID
-ORDER BY P.PNAME;
+INSERT INTO CATALOG VALUES
+(1, 101, 50.00),
+(1, 102, 80.00),
+(2, 101, 45.00),
+(2, 103, 60.00),
+(3, 102, 75.00),
+(3, 104, 90.00),
+(4, 105, 120.00),
+(5, 103, 55.00),
+(5, 104, 85.00),
+(2, 105, 110.00),
+(1, 103, 58.00),
+(1, 104, 89.00),
+(1, 105, 115.00),
+(1, 106, 150.00);
 
--- Find the snames of suppliers who supply every part.
-SELECT S.SNAME
-FROM SUPPLIERS S
-WHERE NOT EXISTS (SELECT * FROM PARTS P
-WHERE NOT EXISTS (SELECT * FROM CATALOG C
-WHERE C.SID = S.SID AND C.PID = P.PID));
+SELECT * FROM SUPPLIER;
+SELECT * FROM PART;
+SELECT * FROM CATALOG;
 
--- Find the snames of suppliers who supply every red part.
-SELECT S.SNAME
-FROM SUPPLIERS S
-WHERE NOT EXISTS (SELECT * FROM PARTS P
-WHERE P.COLOR = 'Red' AND NOT EXISTS (SELECT * FROM CATALOG C
-WHERE C.SID = S.SID AND C.PID = P.PID));
+-- Queries (Week 7)
 
--- Find the pnames of parts supplied by Acme Widget and by no one else.
-SELECT P.PNAME
-FROM PARTS P JOIN CATALOG C ON P.PID = C.PID
-JOIN SUPPLIERS S ON C.SID = S.SID
-WHERE S.SNAME = 'Acme Widget'
-AND NOT EXISTS (SELECT * FROM CATALOG C2
-WHERE C2.PID = P.PID AND C2.SID <> S.SID);
+-- Find the part names for which there is some supplier.
+SELECT P.part_name
+FROM PART P
+WHERE EXISTS (
+    SELECT *
+    FROM CATALOG C
+    WHERE C.part_id = P.part_id
+);
 
--- Find the sids of suppliers who charge more for some part than the average cost of that part (averaged over all the suppliers who supply that part).
-SELECT DISTINCT C1.SID
+-- Find the supplier names who supply every part.
+SELECT S.supplier_name
+FROM SUPPLIER S
+WHERE NOT EXISTS (
+    SELECT *
+    FROM PART P
+    WHERE NOT EXISTS (
+        SELECT *
+        FROM CATALOG C
+        WHERE C.supplier_id = S.supplier_id
+          AND C.part_id = P.part_id
+    )
+);
+
+-- Find the supplier names who supply every red part.
+SELECT S.supplier_name
+FROM SUPPLIER S
+WHERE NOT EXISTS (
+    SELECT *
+    FROM PART P
+    WHERE P.color = 'Red'
+      AND NOT EXISTS (
+          SELECT *
+          FROM CATALOG C
+          WHERE C.supplier_id = S.supplier_id
+            AND C.part_id = P.part_id
+      )
+);
+
+-- Find the part names supplied by ABC Suppliers and by no one else.
+SELECT P.part_name
+FROM PART P
+WHERE EXISTS (
+    SELECT *
+    FROM CATALOG C
+    JOIN SUPPLIER S ON C.supplier_id = S.supplier_id
+    WHERE C.part_id = P.part_id
+      AND S.supplier_name = 'ABC Suppliers'
+)
+AND NOT EXISTS (
+    SELECT *
+    FROM CATALOG C
+    JOIN SUPPLIER S ON C.supplier_id = S.supplier_id
+    WHERE C.part_id = P.part_id
+      AND S.supplier_name <> 'ABC Suppliers'
+);
+
+-- Find the supplier_ids of suppliers who charge more for some part than the average cost of that part.
+SELECT DISTINCT C1.supplier_id
 FROM CATALOG C1
-WHERE C1.COST > (SELECT AVG(C2.COST) FROM CATALOG C2 WHERE C2.PID = C1.PID)
-ORDER BY C1.SID;
+WHERE C1.cost > (
+    SELECT AVG(C2.cost)
+    FROM CATALOG C2
+    WHERE C2.part_id = C1.part_id
+);
 
--- For each part, find the sname of the supplier who charges the most for that part.
-SELECT C.PID, S.SNAME
-FROM CATALOG C JOIN SUPPLIERS S ON C.SID = S.SID
-WHERE C.COST = (SELECT MAX(C2.COST) FROM CATALOG C2 WHERE C2.PID = C.PID)
-ORDER BY C.PID, S.SNAME;
+-- For each part, find the supplier who charges the most for that part.
+SELECT P.part_name, S.supplier_name, C1.cost
+FROM CATALOG C1
+JOIN PART P ON C1.part_id = P.part_id
+JOIN SUPPLIER S ON C1.supplier_id = S.supplier_id
+WHERE C1.cost = (
+    SELECT MAX(C2.cost)
+    FROM CATALOG C2
+    WHERE C2.part_id = C1.part_id
+);
 
 -- ---------------------------------------------------------------
 -- Week 8
 -- ---------------------------------------------------------------
 
--- Queries
-
 -- Find the most expensive part(s) overall, with the supplier who supplies it.
-SELECT P.PID, P.PNAME, S.SNAME, C.COST
-FROM PARTS P JOIN CATALOG C ON P.PID = C.PID
-JOIN SUPPLIERS S ON C.SID = S.SID
-WHERE C.COST = (SELECT MAX(COST) FROM CATALOG);
+SELECT P.part_id, P.part_name, S.supplier_name, C.cost
+FROM PART P
+JOIN CATALOG C ON P.part_id = C.part_id
+JOIN SUPPLIER S ON C.supplier_id = S.supplier_id
+WHERE C.cost = (SELECT MAX(cost) FROM CATALOG);
 
 -- Find the suppliers who do not supply any red part.
-SELECT S.SID, S.SNAME
-FROM SUPPLIERS S
-WHERE NOT EXISTS (SELECT * FROM CATALOG C JOIN PARTS P ON C.PID = P.PID
-WHERE C.SID = S.SID AND P.COLOR = 'Red');
+SELECT S.supplier_id, S.supplier_name
+FROM SUPPLIER S
+WHERE NOT EXISTS (
+    SELECT *
+    FROM CATALOG C
+    JOIN PART P ON C.part_id = P.part_id
+    WHERE C.supplier_id = S.supplier_id AND P.color = 'Red'
+);
 
 -- Find the total value of the parts supplied by each supplier.
-SELECT S.SID, S.SNAME, IFNULL(SUM(C.COST), 0) AS TOTAL_VALUE
-FROM SUPPLIERS S LEFT JOIN CATALOG C ON S.SID = C.SID
-GROUP BY S.SID, S.SNAME
-ORDER BY S.SID;
+SELECT S.supplier_id, S.supplier_name, IFNULL(SUM(C.cost), 0) AS total_value
+FROM SUPPLIER S
+LEFT JOIN CATALOG C ON S.supplier_id = C.supplier_id
+GROUP BY S.supplier_id, S.supplier_name
+ORDER BY S.supplier_id;
 
--- Find the suppliers who supply at least two different parts costing less than 20.
-SELECT S.SID, S.SNAME
-FROM SUPPLIERS S JOIN CATALOG C ON S.SID = C.SID
-WHERE C.COST < 20
-GROUP BY S.SID, S.SNAME
-HAVING COUNT(DISTINCT C.PID) >= 2;
+-- Find the suppliers who supply at least two different parts costing less than 60.
+SELECT S.supplier_id, S.supplier_name
+FROM SUPPLIER S
+JOIN CATALOG C ON S.supplier_id = C.supplier_id
+WHERE C.cost < 60
+GROUP BY S.supplier_id, S.supplier_name
+HAVING COUNT(DISTINCT C.part_id) >= 2;
 
 -- For each part, list the supplier(s) who charge the least for it.
-SELECT P.PID, P.PNAME, S.SNAME, C.COST
-FROM PARTS P JOIN CATALOG C ON P.PID = C.PID
-JOIN SUPPLIERS S ON C.SID = S.SID
-WHERE C.COST = (SELECT MIN(C2.COST) FROM CATALOG C2 WHERE C2.PID = P.PID)
-ORDER BY P.PID, S.SNAME;
+SELECT P.part_id, P.part_name, S.supplier_name, C.cost
+FROM PART P
+JOIN CATALOG C ON P.part_id = C.part_id
+JOIN SUPPLIER S ON C.supplier_id = S.supplier_id
+WHERE C.cost = (SELECT MIN(C2.cost) FROM CATALOG C2 WHERE C2.part_id = P.part_id)
+ORDER BY P.part_id, S.supplier_name;
 
 -- Create a view that shows the most expensive supplier for each part.
 CREATE OR REPLACE VIEW EXPENSIVE_SUPPLIER AS
-SELECT P.PID, P.PNAME, S.SNAME, C.COST
-FROM PARTS P JOIN CATALOG C ON P.PID = C.PID
-JOIN SUPPLIERS S ON C.SID = S.SID
-WHERE C.COST = (SELECT MAX(C2.COST) FROM CATALOG C2 WHERE C2.PID = P.PID);
+SELECT P.part_id, P.part_name, S.supplier_name, C.cost
+FROM PART P
+JOIN CATALOG C ON P.part_id = C.part_id
+JOIN SUPPLIER S ON C.supplier_id = S.supplier_id
+WHERE C.cost = (SELECT MAX(C2.cost) FROM CATALOG C2 WHERE C2.part_id = P.part_id);
 SELECT * FROM EXPENSIVE_SUPPLIER;
 
 -- Create a trigger that prevents a catalog entry from having a cost below 1.
@@ -157,13 +216,11 @@ CREATE TRIGGER CHECK_COST
 BEFORE INSERT ON CATALOG
 FOR EACH ROW
 BEGIN
-IF NEW.COST < 1 THEN
-SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Cost cannot be below 1';
-END IF;
+    IF NEW.cost < 1 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Cost cannot be below 1';
+    END IF;
 END //
 DELIMITER ;
--- This insert is rejected by the CHECK_COST trigger:  ERROR 1644: Cost cannot be below 1
--- INSERT INTO CATALOG VALUES (10003, 20001, 0);
 
 -- Create a trigger that sets the cost to 1 when no cost is given for a catalog entry.
 DELIMITER //
@@ -171,10 +228,10 @@ CREATE TRIGGER DEFAULT_COST
 BEFORE INSERT ON CATALOG
 FOR EACH ROW
 BEGIN
-IF NEW.COST IS NULL THEN
-SET NEW.COST = 1;
-END IF;
+    IF NEW.cost IS NULL THEN
+        SET NEW.cost = 1;
+    END IF;
 END //
 DELIMITER ;
-INSERT INTO CATALOG (SID, PID) VALUES (10003, 20002);
+INSERT INTO CATALOG (supplier_id, part_id) VALUES (3, 105);
 SELECT * FROM CATALOG;

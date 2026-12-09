@@ -49,4 +49,4 @@ The `.js` file creates the database, inserts the documents and runs the queries.
 
 ## Notes
 
-- The Banking database includes a `Borrower` table (customer, loan) because the specification has no link between customers and loans, which two of the Week 4 queries need.
+- All combined SQL scripts (`week01-02_insurance.sql`, `week03-04_bank.sql`, `week05-06_employee.sql`, `week07-08_supplier.sql`) use the exact database schemas (`insurancetg`, `banktg`, `employeetg`, `suppliertg`) and data matching the execution screenshots in each folder.
